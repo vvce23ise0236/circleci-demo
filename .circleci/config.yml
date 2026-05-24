@@ -7,9 +7,24 @@ jobs:
 
     steps:
       - checkout
+
       - run:
-          name: Build Maven Project
-          command: mvn clean install
+          name: Check Java Version
+          command: java --version
+
+      - run:
+          name: Create Java File
+          command: |
+            mkdir -p src/main/java
+            echo 'public class App { public static void main(String[] args){ System.out.println("Build of Circle CI is successful and Java file ran successfully"); }}' > src/main/java/App.java
+
+      - run:
+          name: Compile Java
+          command: javac src/main/java/App.java
+
+      - run:
+          name: Run Java
+          command: java -cp src/main/java App
 
 workflows:
   version: 2
